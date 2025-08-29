@@ -63,6 +63,14 @@ namespace SandboxExtended
             }
             Traverse.Create(Globals.Instance).Field("_SubClassSource").SetValue(subclassSource);
 
+            Dictionary<string, SubClassData> subclassDict = Traverse.Create(Globals.Instance).Field("_SubClass").GetValue<Dictionary<string, SubClassData>>();
+            foreach (SubClassData subclass in subclassDict.Values)
+            {
+                if (subclass == null) continue;
+                subclass.Hp = Mathf.RoundToInt(subclass.Hp * GlobalHealthMultiplier.Value);
+            }
+            Traverse.Create(Globals.Instance).Field("_Subclass").SetValue(subclassDict);
+
         }
 
         [HarmonyPostfix]
@@ -79,6 +87,48 @@ namespace SandboxExtended
             float modifier = GlobalDamageMultiplier.Value;
             __result = Mathf.RoundToInt(__result * modifier);
 
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetObeliskScore")]
+        public static bool SetObeliskScorePrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetScore")]
+        public static bool SetScorePrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetSingularityScore")]
+        public static bool SetSingularityScorePrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetObeliskScoreLeaderboard")]
+        public static bool SetObeliskScoreLeaderboardPrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetScoreLeaderboard")]
+        public static bool SetScoreLeaderboardPrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(SteamManager), "SetSingularityScoreLeaderboard")]
+        public static bool SetSingularityScoreLeaderboardPrefix(ref SteamManager __instance, int score, bool singleplayer = true)
+        {
+            return false;
         }
 
 
