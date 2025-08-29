@@ -1,0 +1,7 @@
+{
+  "name": "Sandbox_Extended",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/binbinmods/SandboxExtended",
+  "description": "Additional Sandbox options.",
+  "dependencies": ["BepInEx-BepInExPack_AcrossTheObelisk-5.4.23"]
+}
