@@ -49,8 +49,11 @@ namespace SandboxExtended
         // public static ConfigEntry<float> GlobalHealingMultiplier { get; set; }
         public static ConfigEntry<float> GlobalHealthMultiplier { get; set; }
 
+        public static string PluginName;
+        public static string PluginVersion;
+        public static string PluginGUID;
 
-        internal int ModDate = int.Parse(DateTime.Today.ToString("yyyyMMdd"));
+        internal static int ModDate = int.Parse(DateTime.Today.ToString("yyyyMMdd"));
         private readonly Harmony harmony = new(PluginInfo.PLUGIN_GUID);
         internal static ManualLogSource Log;
 
@@ -74,29 +77,20 @@ namespace SandboxExtended
             // EnablePerkChangeWhenever = Config.Bind(new ConfigDefinition(modName, "EnablePerkChangeWhenever"), false, new ConfigDescription("Enables you to change perks at any time."));
             // EnablePerkChangeWheneverMP = true; //Config.Bind(new ConfigDefinition(modName, "EnablePerkChangeWheneverMP"), false, new ConfigDescription("Enables you to change perks at any time for Multiplayer."));
 
+            PluginName = PluginInfo.PLUGIN_NAME;
+            PluginVersion = PluginInfo.PLUGIN_VERSION;
+            PluginGUID = PluginInfo.PLUGIN_GUID;
 
 
             // DevMode = Config.Bind(new ConfigDefinition("DespairMode", "DevMode"), false, new ConfigDescription("Enables all of the things for testing."));
 
 
-            EssentialsInstalled = Chainloader.PluginInfos.ContainsKey("com.stiffmeds.obeliskialessentials");
-
-            // Register with Obeliskial Essentials
-            if (EssentialsInstalled)
-            {
-                RegisterMod(
-                    _name: PluginInfo.PLUGIN_NAME,
-                    _author: "binbin",
-                    _description: "Sandbox Extended",
-                    _version: PluginInfo.PLUGIN_VERSION,
-                    _date: ModDate,
-                    _link: @"https://github.com/binbinmods/SandboxExtended"
-                );
-
-            }
-
             // apply patches, this functionally runs all the code for Harmony, running your mod
-            if (EnableMod.Value) { harmony.PatchAll(); }
+            if (EnableMod.Value)
+            {
+                EssentialsCompatibility.EssentialsRegister();
+                harmony.PatchAll();
+            }
         }
 
 
